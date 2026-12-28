@@ -5,18 +5,22 @@ tags:
   - macos
   - nix
 author: "John Coleman"
-date: 2026-11-17
+date: 2026-12-28
 draft: false
 title: "MacOS Laptop"
 ---
 
 # Install Software from Packages (running list)
+- Acrobat Reader
 - Anki
 - Dropbox
 - FalconSensor
+- Karabiner-Elements
 - Keepassxc
+- MS OneDrive (App Store)
 - MS Teams (MS download)
 - MS Todo (App Store)
+- MS Windows App (App Store)
 - Syncthing (https://syncthing.net/downloads/)
 - Vivaldi
 - Xmind
@@ -48,6 +52,9 @@ nix profile add nixpkgs#gowitness
 nix profile add nixpkgs#fzf
 nix profile add nixpkgs#tigervnc
 nix profile add nixpkgs#awscli2
+nix profile add nixpkgs#gnupg
+nix profile add nixpkgs#httrack
+nix profile add nixpkgs#nmap
 ```
 
 
@@ -56,8 +63,17 @@ Complains about Electron dependency
 
 `NIXPKGS_ALLOW_INSECURE=1 nix profile add --impure nixpkgs#logseq`
 
+## Install claude-code 
+
+`NIXPKGS_ALLOW_UNFREE=1 nix profile add --impure nixpkgs#claude-code`
+
 ## Show Installed
 `nix profile list`
+
+## Open a GUI app installed with nix
+Required to get PATH
+
+`open -a texstudio`
 
 ## Flakes
 Need to explore
